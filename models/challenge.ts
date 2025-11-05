@@ -122,7 +122,8 @@ const CHALLENGE_KEYS = [
   'lfrChallenge',
   'closeNotificationsChallenge',
   'csafChallenge',
-  'exposedCredentialsChallenge'
+  'exposedCredentialsChallenge',
+  'rateLimitBypassChallenge'
 ] as const
 
 export type ChallengeKey = typeof CHALLENGE_KEYS[number]
