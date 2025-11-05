@@ -14,11 +14,30 @@ import * as security from '../lib/insecurity'
 import { UserModel } from '../models/user'
 
 export function resetPassword () {
-  return ({ body, connection }: Request, res: Response, next: NextFunction) => {
+  return ({ body, connection, app }: Request, res: Response, next: NextFunction) => {
     const email = body.email
     const answer = body.answer
     const newPassword = body.new
     const repeatPassword = body.repeat
+
+    if (!app.locals.resetPasswordReqTimes) {
+      app.locals.resetPasswordReqTimes = []
+    }
+    if (!app.locals.resetPasswordReqId) {
+      app.locals.resetPasswordReqId = 1
+    }
+
+    if (challengeUtils.notSolved(challenges.rateLimitBypassChallenge)) {
+      if (app.locals.resetPasswordReqId >= 5) {
+        const timeDiff = new Date().getTime() - app.locals.resetPasswordReqTimes[app.locals.resetPasswordReqId - 5]
+        if (timeDiff <= 10000) {
+          challengeUtils.solve(challenges.rateLimitBypassChallenge)
+        }
+      }
+      app.locals.resetPasswordReqTimes[app.locals.resetPasswordReqId - 1] = new Date().getTime()
+      app.locals.resetPasswordReqId++
+    }
+
     if (!email || !answer) {
       next(new Error('Blocked illegal activity by ' + connection.remoteAddress))
     } else if (!newPassword || newPassword === 'undefined') {

@@ -1257,3 +1257,14 @@
   key: exposedCredentialsChallenge
   tutorial:
     order: 6
+-
+  name: 'Rate Limit Bypass'
+  category: 'Broken Anti Automation'
+  tags:
+    - Brute Force
+  description: 'Perform multiple password reset requests within a short time period by bypassing rate limiting.'
+  difficulty: 3
+  hint: 'Some endpoints might not have proper rate limiting implemented. Try to find one that allows rapid requests.'
+  hintUrl: 'https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html'
+  mitigationUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html'
+  key: rateLimitBypassChallenge
