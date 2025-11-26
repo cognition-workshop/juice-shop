@@ -1257,3 +1257,58 @@
   key: exposedCredentialsChallenge
   tutorial:
     order: 6
+-
+  name: 'GraphQL Injection'
+  category: 'Injection'
+  tags:
+    - API Security
+    - GraphQL
+  description: 'Perform a GraphQL injection attack to extract sensitive user data from the GraphQL endpoint.'
+  difficulty: 4
+  hint: 'The GraphQL endpoint might accept malicious queries that can expose data beyond what the UI allows. Try crafting a query that bypasses the intended restrictions.'
+  hintUrl: 'https://owasp.org/www-project-graphql-top-10/#_1_graphql_injection'
+  mitigationUrl: 'https://owasp.org/www-project-graphql-top-10/#_1_graphql_injection'
+  key: graphqlInjectionChallenge
+-
+  name: 'GraphQL Query Depth Bypass'
+  category: 'Broken Access Control'
+  tags:
+    - API Security
+    - GraphQL
+    - Denial of Service
+  description: 'Bypass the GraphQL query depth limiting mechanism to cause a denial of service or extract excessive data.'
+  difficulty: 5
+  hint: 'Query depth limits can sometimes be bypassed using fragments or recursive queries. Look for ways to nest queries beyond the intended limits.'
+  hintUrl: 'https://owasp.org/www-project-graphql-top-10/#_5_denial_of_service_dos'
+  mitigationUrl: 'https://owasp.org/www-project-graphql-top-10/#_5_denial_of_service_dos'
+  key: graphqlDepthBypassChallenge
+  disabledEnv:
+    - Docker
+    - Heroku
+    - Gitpod
+-
+  name: 'GraphQL Schema Enumeration'
+  category: 'Sensitive Data Exposure'
+  tags:
+    - API Security
+    - GraphQL
+    - OSINT
+  description: 'Extract the complete GraphQL schema including hidden fields and internal types that are not documented in the API.'
+  difficulty: 3
+  hint: 'GraphQL endpoints often expose their schema through introspection queries. Use this to discover hidden operations and data structures.'
+  hintUrl: 'https://owasp.org/www-project-graphql-top-10/#_2_sensitive_data_exposure'
+  mitigationUrl: 'https://owasp.org/www-project-graphql-top-10/#_2_sensitive_data_exposure'
+  key: graphqlSchemaEnumerationChallenge
+-
+  name: 'GraphQL Batching Attack'
+  category: 'Broken Anti Automation'
+  tags:
+    - API Security
+    - GraphQL
+    - Brute Force
+  description: 'Exploit GraphQL batching to bypass rate limiting and perform brute force attacks on user accounts.'
+  difficulty: 5
+  hint: 'GraphQL allows multiple queries to be sent in a single request. This can be used to circumvent rate limiting mechanisms that count requests instead of operations.'
+  hintUrl: 'https://owasp.org/www-project-graphql-top-10/#_4_broken_access_control'
+  mitigationUrl: 'https://owasp.org/www-project-graphql-top-10/#_4_broken_access_control'
+  key: graphqlBatchingChallenge

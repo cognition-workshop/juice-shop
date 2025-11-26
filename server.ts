@@ -124,6 +124,7 @@ import { orderHistory, allOrders, toggleDeliveryStatus } from './routes/orderHis
 import { continueCode, continueCodeFindIt, continueCodeFixIt } from './routes/continueCode'
 import { serveChallengesWithCodeSnippet, serveCodeSnippet, checkVulnLines } from './routes/vulnCodeSnippet'
 import { ensureFileIsPassed, handleZipFileUpload, checkUploadSize, checkFileType, handleXmlUpload, handleYamlUpload } from './routes/fileUpload'
+import graphqlMiddleware from './routes/graphql'
 
 const app = express()
 const server = new http.Server(app)
@@ -611,6 +612,9 @@ restoreOverwrittenFilesWithOriginals().then(() => {
   app.put('/rest/products/:id/reviews', createProductReviews())
   app.patch('/rest/products/reviews', security.isAuthorized(), updateProductReviews())
   app.post('/rest/products/reviews', security.isAuthorized(), likeProductReviews())
+
+  /* GraphQL API endpoint */
+  app.use('/api/graphql', graphqlMiddleware)
 
   /* Web3 API endpoints */
   app.post('/rest/web3/submitKey', checkKeys())
