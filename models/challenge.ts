@@ -122,7 +122,11 @@ const CHALLENGE_KEYS = [
   'lfrChallenge',
   'closeNotificationsChallenge',
   'csafChallenge',
-  'exposedCredentialsChallenge'
+  'exposedCredentialsChallenge',
+  'graphqlInjectionChallenge',
+  'graphqlDepthBypassChallenge',
+  'graphqlSchemaEnumerationChallenge',
+  'graphqlBatchingChallenge'
 ] as const
 
 export type ChallengeKey = typeof CHALLENGE_KEYS[number]
